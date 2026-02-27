@@ -92,12 +92,12 @@ const ProjectsPreview = () => {
         opacity: 1,
         y: 0,
         duration: 2,
-        scrollTrigger: {
-          trigger: ".titleWork",
-          start: "top 90%",
-          end: "top 40%",
-          scrub: true,
-        },
+        // scrollTrigger: {
+        //   trigger: ".titleWork",
+        //   start: "top 90%",
+        //   end: "top 40%",
+        //   scrub: true,
+        // },
       }
     );
   }, []);

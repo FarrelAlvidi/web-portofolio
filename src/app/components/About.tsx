@@ -62,7 +62,7 @@ export default function About() {
 
   return (
 <>
-    <div id="about" className="relative py-20 bg-[#0A0A0A] md:px-20 px-5">
+    <div id="about" className="relative py-20  bg-[#0A0A0A] md:px-20 px-5">
       <div className=" items-center gap-18 lg:gap-28 py-20 flex flex-col lg:flex-row justify-between  overflow-hidden">
       {/* Light effect di ujung atas */}
       <div className="absolute top-52 left-0 -translate-x-1/2 w-[800px] h-[400px] bg-white/15 rounded-full blur-[120px] pointer-events-none" />
@@ -111,11 +111,11 @@ export default function About() {
 
       <Magnet padding={100} magnetStrength={10}  className="pic relative z-20 ">
         <Image
-          src="/assets/1.jpg"
+          src="/assets/gwe1.jpeg"
           alt="Picture of the author"
           width={800}
           height={1200}
-          className="rounded-4xl lg:h-screen w-full shadow-lg object-cover"
+          className="rounded-4xl grayscale-50 lg:h-screen w-full shadow-lg object-cover"
           priority={false}
           placeholder="blur"
           blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAIAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAhEAACAQMDBQAAAAAAAAAAAAABAgMABAUGIWGRkqGx0f/EABUBAQEAAAAAAAAAAAAAAAAAAAMF/8QAGhEAAgIDAAAAAAAAAAAAAAAAAAECEgMRkf/aAAwDAQACEQMRAD8AltJagyeH0AthI5xdrLcNM91BF5pX2HaH9bcfaSXWGaRmknyJckliyjqTzSlT54b6bk+h0R//2Q=="

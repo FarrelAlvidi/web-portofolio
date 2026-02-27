@@ -42,6 +42,7 @@ export default function Home() {
   return (
     <div ref={scrollContainer} className="flex flex-col">
       <CustomCursor />
+          
 
       <motion.div
         style={{ scaleX, transformOrigin: "left" }}
