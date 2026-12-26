@@ -1,28 +1,40 @@
-@import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:ital,wght@0,200..800;1,200..800&family=Pacifico&family=Pinyon+Script&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:ital,wght@0,200..800;1,200..800&family=Pacifico&family=Pinyon+Script&family=Zalando+Sans+Expanded:ital,wght@0,200..900;1,200..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:ital,wght@0,200..800;1,200..800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Pacifico&family=Pinyon+Script&family=Zalando+Sans+Expanded:ital,wght@0,200..900;1,200..900&display=swap');
-
 @import "tailwindcss";
 @import "tw-animate-css";
 
 html,
 body {
-  background-color: #000;
+  background-color: #f2f2f2;
   font-family: "Satoshi", sans-serif;
-  --font-pinyon: ${pinyon.style};
-  --font-Hatton: ${hatton.style};
-  --font-poppins: ${poppins.style};
-  --font-zalando: ${zalando.style};
-  --font-dmmono: ${dmmono.style};
-  color: white;
+  color: #171717;
   padding: 0;
   margin: 0;
-  scroll-behavior: smooth ;
-  overflow-x: hidden;
-  cursor: none;
 }
 
+/* Hanya di body: bila html ikut dipotong, kunci scroll saat dialog terbuka tidak bekerja. */
+body {
+  overflow-x: clip;
+}
+
+/* Diperlukan Lenis: scroll halus sepenuhnya diatur lewat JavaScript. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+/* Kursor asli hanya disembunyikan saat <CustomCursor /> aktif. */
+.has-custom-cursor,
+.has-custom-cursor * {
+  cursor: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid #171717;
+  outline-offset: 3px;
+}
+
+[tabindex="-1"]:focus {
+  outline: none;
+}
 
 @layer utilities {
   .flex-center {
@@ -47,45 +59,59 @@ body {
   font-family: var(--font-dmmono);
 }
 .font-Hatton {
-  font-family: "Hatton", sans-serif; ;
+  font-family: "Hatton", sans-serif;
 }
 @font-face {
+  font-display: swap;
   font-family: "Hatton";
   src: url(../fonts/PP\ Hatton\ Ultralight\ 200.otf);
-  font-weight: light;
+  font-weight: 200;
   font-style: normal;
 }
 @font-face {
+  font-display: swap;
   font-family: "Hatton";
   src: url(../fonts/PP\ Hatton\ Bold\ 700.otf);
   font-weight: 700;
   font-style: normal;
 }
 @font-face {
+  font-display: swap;
   font-family: "Hatton";
   src: url(../fonts/PP\ Hatton\ Medium\ 500.otf);
   font-weight: 500;
   font-style: normal;
 }
 @font-face {
+  font-display: swap;
   font-family: "Satoshi";
   src: url(../fonts/Satoshi-Regular.otf) format("opentype");
   font-weight: normal;
   font-style: normal;
 }
 @font-face {
+  font-display: swap;
+  font-family: "Satoshi";
+  src: url(../fonts/Satoshi-Medium.otf) format("opentype");
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-display: swap;
   font-family: "Satoshi";
   src: url(../fonts/Satoshi-Bold.otf) format("opentype");
   font-weight: bold;
   font-style: normal;
 }
 @font-face {
+  font-display: swap;
   font-family: "Satoshi";
   src: url(../fonts/Satoshi-Black.otf) format("opentype");
   font-weight: 900;
   font-style: normal;
 }
 @font-face {
+  font-display: swap;
   font-family: "Chillax";
   src: url(../fonts/Chillax-Regular.otf) format("opentype");
   font-weight: normal;

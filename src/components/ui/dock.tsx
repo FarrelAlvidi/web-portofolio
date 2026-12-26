@@ -29,7 +29,7 @@ const DEFAULT_DISTANCE = 140
 const DEFAULT_DISABLEMAGNIFICATION = false
 
 const dockVariants = cva(
-  "bg-neutral-900 border border-white/10 mx-auto mt-8 flex h-[58px] w-max items-center justify-center gap-2 rounded-full p-2 backdrop-blur-md"
+  "bg-white border border-black/10 mx-auto flex h-[58px] w-max items-center justify-center gap-2 rounded-full p-2 shadow-sm backdrop-blur-md"
 )
 
 const Dock = React.forwardRef<HTMLDivElement, DockProps>(
@@ -137,13 +137,13 @@ const DockIcon = ({
       ref={ref}
       style={{ width: scaleSize, height: scaleSize, padding }}
       className={cn(
-        "flex aspect-square items-center justify-center rounded-full",
-        disableMagnification && "hover:bg-muted-foreground transition-colors",
+        " flex aspect-square items-center justify-center rounded-full",
+        disableMagnification && "hover:bg-neutral-200 transition-colors",
         className
       )}
       {...props}
     >
-      <div>{children}</div>
+      <div className="size-full">{children}</div>
     </motion.div>
   )
 }

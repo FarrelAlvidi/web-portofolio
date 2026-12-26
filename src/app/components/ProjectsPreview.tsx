@@ -1,184 +1,171 @@
-import Image from "next/image";
-import React, { useEffect, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+"use client";
+
+import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { once } from "events";
+import { ArrowUpRight } from "lucide-react";
+import Reveal from "@/components/shared/Reveal";
+import { projectCategories, projects, type Project } from "@/data/portfolio";
+import { cn } from "@/lib/utils";
+import ProjectDialog from "./ProjectDialog";
+import ProjectVisual from "./ProjectVisual";
 
-gsap.registerPlugin(ScrollTrigger);
+const filters = ["All", ...projectCategories] as const;
+type Filter = (typeof filters)[number];
 
-const projects = [
-  {
-    title: "Attendance System",
-    tools: "Laravel",
-    img: "/assets/project-7.png",
-    desc: "A website for an attendance system that allows users to track and manage attendance records efficiently.",
-    year: 2025,
-  },
-  {
-    title: "Pesat Discovery Day",
-    tools: "Tailwind CSS",
-    img: "/assets/project-3.jpg",
-    desc: "A website for an event that showcases innovative projects and ideas from students.",
-    year: 2024,
-  },
-  {
-    title: "Travel Website",
-    tools: "Native",
-    img: "/assets/project-4.jpg",
-    desc: "An application to manage library resources, track borrowed books, and handle user accounts efficiently.",
-    year: 2024,
-  },
-];
+/** Lebar kartu berselang 7/5 lalu 5/7 kolom supaya grid terasa asimetris. */
+const isWide = (index: number) => index % 4 === 0 || index % 4 === 3;
 
-interface Project {
-  title: string;
-  tools: string;
-  img: string;
-  desc: string;
-  year: number;
-}
+export default function ProjectsPreview() {
+  const [filter, setFilter] = useState<Filter>("All");
+  const [selected, setSelected] = useState<Project | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
 
-interface ModalProps {
-  onClose: () => void;
-  project: Project;
-}
+  const visible =
+    filter === "All"
+      ? projects
+      : projects.filter((project) => project.category === filter);
 
-function Modal({ onClose, project }: ModalProps) {
-  return (
-    <motion.div
-      onClick={onClose}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="overlay fixed inset-0 flex items-center justify-center z-40 bg-white/10 backdrop-blur-sm"
-    >
-      <motion.div
-        className="p-8 bg-neutral-900 max-w-3xl w-full h-auto rounded-lg"
-        onClick={(e) => e.stopPropagation()}
-        initial={{ scale: 0.4, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        exit={{ opacity: 0, scale: 0.4 }}
-        transition={{ type: "tween" }}
-      >
-        <div className="relative rounded-xl overflow-hidden mb-6 group">
-          <img
-            src={project.img}
-            alt={project.title}
-            className="w-full object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-neutral-900/80 via-transparent to-transparent opacity-60"></div>
-        </div>
-        <h1 className="text-3xl font-bold mb-4">{project.title}</h1>
-        <p className="text-lg text-neutral-400">{project.tools}</p>
-        <p className="text-sm text-neutral-500 mt-2">{project.year}</p>
-        <p className="mt-4 text-neutral-300">{project.desc}</p>
-      </motion.div>
-    </motion.div>
-  );
-}
-
-const ProjectsPreview = () => {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-
-  useEffect(() => {
-    gsap.fromTo(
-      ".titleWork",
-      {
-        opacity: 0,
-        y: -200,
-      },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 2,
-        // scrollTrigger: {
-        //   trigger: ".titleWork",
-        //   start: "top 90%",
-        //   end: "top 40%",
-        //   scrub: true,
-        // },
-      }
-    );
-  }, []);
+  // Next Project selalu berputar di semua proyek, apa pun filter yang aktif.
+  const nextProject =
+    selected && projects.length > 1
+      ? projects[(projects.indexOf(selected) + 1) % projects.length]
+      : null;
 
   return (
-    <div
+    <section
       id="projects"
-      className="bg-[#0A0A0A] min-h-screen overflow-hidden flex flex-col justify-center"
+      aria-labelledby="projects-heading"
+      className="scroll-mt-24 bg-[#f2f2f2]"
     >
-      <div className="border-b border-neutral-800 pb-10">
-        <h1 className="titleWork px-10  bg-gradient-to-r from-white via-neutral-400 to-neutral-800 bg-clip-text text-transparent text-2xl md:text-3xl font-semibold text-center tracking-tight">
-          RECENT WORK
-        </h1>
-      </div>
-      <div className="flex flex-col">
-        {projects.map((project, i) => (
-          <motion.div
-          initial={{ opacity: 0, y: 200 }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-            transition: { duration: 0.2 },
-          }}
-          viewport={{ once: true }}
-            key={i}
-            onClick={() => setSelectedProject(project)}
-            className="hover:bg-neutral-900 bagian group relative overflow-hidden cursor-pointer duration-500 transition-all border-b border-neutral-800 w-full py-14 px-4 md:px-10"
+      <div className="mx-auto max-w-5xl px-6 pb-24 md:pb-32">
+        <Reveal className="border-b border-neutral-300 pb-2">
+          <p className="mb-4 font-pinyon text-2xl text-red-800  ">
+            Selected Projects
+          </p>
+          <h2
+            id="projects-heading"
+            className="mb-6 text-4xl font-bold text-neutral-800 sm:text-5xl"
           >
-            {/* Desktop Layout */}
-            <div className="hidden md:grid grid-cols-3 items-center relative z-10">
-              <h5 className="text-sm md:text-base text-left">
-                {project.title}
-              </h5>
-              <h2 className="text-4xl md:text-[4.8rem] font-semibold text-center">
-                {project.tools}
-              </h2>
-              <h5 className="text-sm md:text-base text-right">
-                {project.year}
-              </h5>
-            </div>
+            Projects & Works
+          </h2>
+        </Reveal>
 
-            {/* Mobile Layout */}
-            <div className="md:hidden flex flex-col items-center gap-4 relative z-10">
-              <div className="flex justify-between w-full text-xs">
-                <span>{project.title}</span>
-                <span>{project.year}</span>
-              </div>
-              <h2 className="text-5xl font-semibold text-center">
-                {project.tools}
-              </h2>
-            </div>
+        <div
+          role="group"
+          aria-label="Filter projects by category"
+          className="flex flex-wrap gap-x-6 py-4 sm:gap-x-8"
+        >
+          {filters.map((item) => {
+            const active = item === filter;
+            return (
+              <button
+                key={item}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setFilter(item)}
+                className={cn(
+                  "relative min-h-11 text-sm transition-colors",
+                  active
+                    ? "text-neutral-950"
+                    : "text-neutral-600 hover:text-neutral-950",
+                )}
+              >
+                {item}
+                {active && (
+                  <motion.span
+                    layoutId="project-filter"
+                    className="absolute inset-x-0 bottom-1.5 h-px bg-neutral-950"
+                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
 
-            {/* Overlay yang muncul dari bawah */}
-            <div
-              className="absolute inset-0 bg-white/20 backdrop-blur-sm z-10
-    translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out
-    flex flex-col justify-end p-6 md:p-10"
-            >
-              <div className="space-y-2">
-                <h3 className="text-white text-lg md:text-xl font-semibold">
-                  {project.title}
-                </h3>
-                <p className="text-gray-300 text-sm md:text-base">
-                  {project.desc || "Detail project akan muncul di sini ✨"}
-                </p>
-              </div>
-            </div>
-          </motion.div>
-        ))}
+        <Reveal className="pt-6">
+          <ul className="relative grid gap-x-8 gap-y-14 lg:grid-cols-12 lg:gap-y-20">
+            <AnimatePresence mode="popLayout" initial={false}>
+              {visible.map((project, index) => (
+                <motion.li
+                  key={project.id}
+                  layout="position"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  className={isWide(index) ? "lg:col-span-7" : "lg:col-span-5"}
+                >
+                  <ProjectCard
+                    project={project}
+                    onOpen={(trigger) => {
+                      triggerRef.current = trigger;
+                      setSelected(project);
+                    }}
+                  />
+                </motion.li>
+              ))}
+            </AnimatePresence>
+          </ul>
+        </Reveal>
       </div>
 
-      <AnimatePresence>
-        {selectedProject && (
-          <Modal
-            project={selectedProject}
-            onClose={() => setSelectedProject(null)}
-          />
-        )}
-      </AnimatePresence>
-    </div>
+      <ProjectDialog
+        project={selected}
+        nextProject={nextProject}
+        onNext={setSelected}
+        onClose={() => setSelected(null)}
+        onRestoreFocus={() => triggerRef.current?.focus({ preventScroll: true })}
+      />
+    </section>
   );
-};
+}
 
-export default ProjectsPreview;
+interface ProjectCardProps {
+  project: Project;
+  onOpen: (trigger: HTMLButtonElement) => void;
+}
+
+function ProjectCard({ project, onOpen }: ProjectCardProps) {
+  const number = String(projects.indexOf(project) + 1).padStart(2, "0");
+
+  return (
+    <article className="group relative">
+      <div className="overflow-hidden">
+        <ProjectVisual
+          project={project}
+          sizes="(min-width: 1024px) 560px, 100vw"
+          className="aspect-[4/3] transition-transform duration-700 ease-out group-hover:scale-[1.03] lg:aspect-auto lg:h-[400px]"
+        />
+      </div>
+
+      <div className="mt-5 flex gap-4">
+        <span className="pt-1 font-dmmono text-sm text-neutral-600">
+          {number}
+        </span>
+        <div className="min-w-0 flex-1">
+          <h3 className="text-xl font-bold leading-snug text-neutral-800">
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              onClick={(event) => onOpen(event.currentTarget)}
+              className="text-left outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-8 focus-visible:after:outline-neutral-900"
+            >
+              {project.title}
+            </button>
+          </h3>
+          <p className="mt-1 text-sm text-neutral-600">
+            {project.category}, {project.year} ({project.status})
+          </p>
+          <p
+            lang="id"
+            className="mt-3 line-clamp-3 font-zalando text-[15px] leading-relaxed text-neutral-700"
+          >
+            {project.description}
+          </p>
+        </div>
+        <ArrowUpRight className="mt-1 size-5 shrink-0 text-neutral-500 transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-neutral-950" />
+      </div>
+    </article>
+  );
+}

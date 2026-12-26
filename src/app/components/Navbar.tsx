@@ -1,14 +1,16 @@
-import React from 'react'
-import { MyDock } from '@/components/ui/MyDock'
+import { MyDock } from "@/components/ui/MyDock";
 
 const Navbar = () => {
   return (
-    <>
-    <div className="fixed bottom-10 left-0 w-full p-4 flex justify-center z-50">
-    <MyDock />
-    </div>
-    </>
-  )
-}
+    <nav
+      aria-label="Main"
+      className="right-scroll-bar-position pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center p-2 sm:bottom-10"
+    >
+      <div className="pointer-events-auto">
+        <MyDock />
+      </div>
+    </nav>
+  );
+};
 
-export default Navbar
+export default Navbar;

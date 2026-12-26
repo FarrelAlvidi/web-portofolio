@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState, type CSSProperties } from "react"
-import { motion } from "motion/react"
+import { motion, useReducedMotion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 
@@ -96,6 +96,7 @@ export function LightRays({
   ...props
 }: LightRaysProps) {
   const [rays, setRays] = useState<LightRay[]>([])
+  const reducedMotion = useReducedMotion()
   const cycleDuration = Math.max(speed, 0.1)
 
   useEffect(() => {
@@ -140,9 +141,8 @@ export function LightRays({
             } as CSSProperties
           }
         />
-        {rays.map((ray) => (
-          <Ray key={ray.id} {...ray} />
-        ))}
+        {!reducedMotion &&
+          rays.map((ray) => <Ray key={ray.id} {...ray} />)}
       </div>
     </div>
   )
