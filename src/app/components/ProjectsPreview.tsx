@@ -131,6 +131,7 @@ function ProjectCard({ project, onOpen }: ProjectCardProps) {
 
   return (
     <article className="group relative">
+      
       <div className="overflow-hidden">
         <ProjectVisual
           project={project}
@@ -149,7 +150,7 @@ function ProjectCard({ project, onOpen }: ProjectCardProps) {
               type="button"
               aria-haspopup="dialog"
               onClick={(event) => onOpen(event.currentTarget)}
-              className="text-left outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-8 focus-visible:after:outline-neutral-900"
+              className="text-left outline-none! after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-8 focus-visible:after:outline-neutral-900"
             >
               {project.title}
             </button>

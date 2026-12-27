@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import * as Dialog from "@radix-ui/react-dialog";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, X } from "lucide-react";
@@ -179,6 +180,39 @@ function CaseStudy({
               {project.stack.join(", ")}
             </p>
           </section>
+
+          {project.gallery && (
+            <section className="mt-10">
+              <h3 className="font-bold">Screens</h3>
+              <div className="mt-4 space-y-8">
+                {project.gallery.map(({ src, alt, caption, width, height }) => (
+                  <figure key={src}>
+                    <a
+                      href={src}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block"
+                    >
+                      <Image
+                        src={src}
+                        alt={alt}
+                        width={width}
+                        height={height}
+                        sizes="(min-width: 672px) 592px, 100vw"
+                        className="h-auto w-full"
+                      />
+                    </a>
+                    <figcaption
+                      lang="id"
+                      className="mt-3 text-sm text-neutral-600"
+                    >
+                      {caption}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+          )}
 
           {(project.liveUrl || project.repoUrl) && (
             <div className="mt-10 flex flex-wrap gap-6">

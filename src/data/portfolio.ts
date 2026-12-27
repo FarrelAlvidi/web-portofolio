@@ -21,11 +21,20 @@ export const projectCategories = [
   "Web Development",
   "UI/UX Design",
   "Experiments",
+  "Project",
 ] as const;
 
 export type ProjectCategory = (typeof projectCategories)[number];
 export type ProjectStatus = "In Progress" | "Completed" | "Prototype";
 export type PlaceholderVisual = "browser" | "mobile" | "terminal" | "quiz";
+
+export interface ProjectImage {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+}
 
 export interface Project {
   id: string;
@@ -44,6 +53,8 @@ export interface Project {
   /** Path dari folder public, misalnya "/assets/bem-sv.jpg". */
   image?: string;
   imageAlt?: string;
+  /** Gambar tambahan yang tampil di detail studi kasus. */
+  gallery?: ProjectImage[];
   liveUrl?: string;
   repoUrl?: string;
 }
@@ -86,14 +97,39 @@ export const projects: Project[] = [
       "Information Architecture menjadi dasar pembagian alur, kemudian diterjemahkan menjadi layar dan prototipe interaktif di Figma.",
     stack: ["Figma", "Information Architecture", "Interactive Prototyping"],
     visual: "mobile",
+    image: "/assets/rehat/cover.png",
+    imageAlt: "Tiga layar aplikasi REHAT: Cari, Beranda, dan Kunjungan",
+    gallery: [
+      {
+        src: "/assets/rehat/discover.png",
+        alt: "Layar onboarding, Beranda, dan Cari pada aplikasi REHAT",
+        caption: "Onboarding, Beranda, dan pencarian dokter atau rumah sakit",
+        width: 1500,
+        height: 1100,
+      },
+      {
+        src: "/assets/rehat/visit.png",
+        alt: "Layar Kunjungan dan Pelacak Kunjungan berisi janji dokter serta tahapan layanan",
+        caption: "Janji temu dan pelacak tahapan kunjungan",
+        width: 1500,
+        height: 1200,
+      },
+      {
+        src: "/assets/rehat/records.png",
+        alt: "Layar Rekam Medis dan Akun pada aplikasi REHAT",
+        caption: "Rekam medis dan pengaturan akun",
+        width: 1500,
+        height: 1200,
+      },
+    ],
   },
   {
     id: "dungeon-rpg",
     title: "Project_Uas — Dungeon RPG (CLI)",
-    category: "Experiments",
+    category: projectCategories[3],
     year: 2026,
     status: "Completed",
-    role: "Developer",
+    role: "Developer (Collaborative Project)",
     description:
       "Game dungeon RPG berbasis teks menggunakan Python dengan sistem manajemen karakter, pertarungan turn-based, penyimpanan progres JSON, dan antarmuka tabel terminal menggunakan Rich.",
     challenge:
@@ -102,6 +138,38 @@ export const projects: Project[] = [
       "Pertarungan berjalan bergiliran, progres disimpan ke JSON, dan status karakter ditampilkan lewat tabel Rich agar cepat dibaca.",
     stack: ["Python", "JSON", "Rich"],
     visual: "terminal",
+    image: "/assets/dungeon-rpg/cover.png",
+    imageAlt: "Menu utama Dungeon RPG di terminal dengan status karakter Farrel level 2",
+    gallery: [
+      {
+        src: "/assets/dungeon-rpg/dungeon.png",
+        alt: "Menu Dungeon berisi status karakter dan pilihan monster Skeleton, Goblin, Shadow, dan Brute",
+        caption: "Pilih lantai dan monster di menu Dungeon",
+        width: 1500,
+        height: 904,
+      },
+      {
+        src: "/assets/dungeon-rpg/battle.png",
+        alt: "Log pertarungan melawan Goblin yang berakhir dengan kemenangan di lantai 2",
+        caption: "Pertarungan turn-based melawan Goblin",
+        width: 1500,
+        height: 976,
+      },
+      {
+        src: "/assets/dungeon-rpg/shop.png",
+        alt: "Tabel barang di toko berisi potion dan pedang beserta efek dan harganya",
+        caption: "Belanja potion dan senjata di toko",
+        width: 1500,
+        height: 1264,
+      },
+      {
+        src: "/assets/dungeon-rpg/inventory.png",
+        alt: "Tabel isi tas dan pesan HP pulih dari 44 menjadi 74 setelah memakai Potion Kecil",
+        caption: "Memakai potion dari inventory",
+        width: 1500,
+        height: 1264,
+      },
+    ],
   },
   {
     id: "exam-quiz",
